@@ -621,7 +621,7 @@
     #pauseBtn span{display:none}
     /* zone panel: compact bottom sheet above the pedals */
     #panel{left:8px;right:8px;width:auto;transform:translateY(12px);
-      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px);
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 126px);
       max-height:min(34dvh,300px);border-radius:18px;padding:12px 14px 11px}
     #panel.show{transform:none}
     #panel .kicker{display:none}
@@ -634,13 +634,13 @@
     #panelClose{width:32px;height:32px;top:7px;right:7px}
     .waChatPanel{display:none}
     /* drive controls: steering left, brake + gas right, nothing else */
-    #controls{padding:0 12px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px)}
+    #controls{padding:0 12px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 46px)}
     .ctlGroup{gap:9px}
     .ctl{width:56px;height:56px;font-size:22px}
     .ctl.big{width:68px;height:68px;font-size:26px}
     .pedalCol{flex-direction:row;align-items:flex-end;gap:9px}
     #moreBtn{position:fixed;z-index:23;left:50%;transform:translateX(-50%);
-      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 50px);
       display:flex;align-items:center;justify-content:center;width:52px;height:38px;min-height:38px;
       border-radius:999px;background:rgba(6,47,56,.55);color:#eafffd;backdrop-filter:blur(8px);
       border:1.5px solid rgba(255,255,255,.45);font-size:15px;font-weight:900;letter-spacing:2px;
@@ -648,7 +648,7 @@
     body.showExtra #moreBtn{background:rgba(14,154,168,.9)}
     body:has(#panel.show) #moreBtn{opacity:.35;pointer-events:none}
     .extraCtls{display:none;position:fixed;z-index:23;right:10px;
-      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px);
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 126px);
       flex-direction:row;align-items:center;gap:7px;padding:7px;border-radius:999px;
       background:rgba(6,47,56,.62);backdrop-filter:blur(10px);
       border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 28px rgba(4,60,70,.35);pointer-events:auto}
@@ -711,7 +711,7 @@
     .vehSel button{min-height:44px}
   }
   @media ((max-height:500px) and (pointer:coarse)){
-    #panel{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);max-height:52dvh}
+    #panel{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 118px);max-height:52dvh}
     #loadCard{padding:14px 18px 12px}
   }
 </style>
