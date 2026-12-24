@@ -563,18 +563,18 @@
      The normal native arrow is retained everywhere (pointer on
      clickables, grab / grabbing on the 3D canvas) so the cursor can
      never flicker or disappear. A large, soft radial spotlight halo in
-     the site theme — pale cyan core fading through cyan into deep
-     dark teal — follows it with a smooth lag. Single element, no trail. */
+     the site theme — a light, pale cyan core fading softly through
+     light teal — follows it with a smooth lag. Single element, no trail. */
   #cursorRing{position:fixed;left:0;top:0;z-index:34;width:0;height:0;
     pointer-events:none;display:none;opacity:0;transition:opacity .35s ease;will-change:transform}
   #cursorRing i{position:absolute;left:0;top:0;width:380px;height:380px;border-radius:50%;
     background:radial-gradient(circle,
-      rgba(178,240,232,.62) 0%,
-      rgba(24,196,186,.52) 22%,
-      rgba(14,154,168,.42) 44%,
-      rgba(10,95,104,.30) 62%,
-      rgba(7,51,61,.16) 72%,
-      rgba(7,51,61,0) 77%);
+      rgba(205,248,242,.34) 0%,
+      rgba(120,225,216,.27) 22%,
+      rgba(80,200,205,.20) 44%,
+      rgba(70,175,185,.13) 62%,
+      rgba(70,160,175,.06) 72%,
+      rgba(70,160,175,0) 77%);
     transform:translate(-50%,-50%) scale(1);
     transition:transform .45s ease,opacity .45s ease}
   body.cur-on #cursorRing{opacity:1}
