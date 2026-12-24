@@ -1285,7 +1285,7 @@ function t(k){return STR[lang][k]||k;}
 var container=document.getElementById('scene');
 var renderer;
 try{
-  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false,depth:true});
  }catch(e){
   document.getElementById('loader').style.display='none';
   document.getElementById('listSheet').classList.add('open');
@@ -1300,7 +1300,7 @@ try{
   throw e;
 }
 var isPhone=Math.min(window.innerWidth,window.innerHeight)<640;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isPhone?1.8:2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isPhone?1.5:1.75));
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
@@ -4001,7 +4001,7 @@ function togglePause(force){
 }
 function applyQuality(q){
   quality=q;
-  var pr=q==='low'?1:q==='medium'?Math.min(window.devicePixelRatio||1,1.6):Math.min(window.devicePixelRatio||1,isPhone?2:2.2);
+  var pr=q==='low'?1:q==='medium'?Math.min(window.devicePixelRatio||1,1.4):Math.min(window.devicePixelRatio||1,isPhone?1.75:2);
   renderer.setPixelRatio(pr);
   renderer.setSize(window.innerWidth,window.innerHeight);
   var shadows=q!=='low';
@@ -4533,15 +4533,18 @@ function step(dt){
   camera.lookAt(lookTarget);
 }
 
+var frameNo=0,sheetOpen=false;
 function animate(){
   requestAnimationFrame(animate);
+  if(document.hidden)return;
+  if((++frameNo%6)===0)sheetOpen=!!document.querySelector('.sheet.open');
   try{
     var nowT=performance.now();
     var dt=Math.min((nowT-lastFrameT)/1000,0.05);
     lastFrameT=nowT;
     if(dt>0.034)slowFrames++; else slowFrames=Math.max(0,slowFrames-2);
     /* paused or reading a sheet: world holds still, car can't roll away */
-    if(paused||document.querySelector('.sheet.open')){renderer.render(scene,camera);return;}
+    if(paused||sheetOpen){renderer.render(scene,camera);return;}
     elapsed+=dt;
     step(dt);
     renderer.render(scene,camera);
